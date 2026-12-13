@@ -12,7 +12,7 @@
  * DriveEasy - Vehicle Rental Agency
  * Shared data model, constants and status codes.
  *
- * NOTE ON HEADERS: <stdbool.h> is included because the given data model uses `bool`.
+ * <stdbool.h> is included because the project needs booleans for certain values such * as availability, insurance check and verification systems
  * --------------------------------------------------------------- */
 /* ------------------------- constants ------------------------- */
 #define MAX_WORD 30        /* brand, model, names */
