@@ -1,8 +1,6 @@
 /*
  * DriveEasy - Vehicle Rental Agency
  * Single-file build (Programming I - Final Project)
- *
- * Generated automatically from the multi-file sources.
  * The team comment at the top of main() lists each member's part.
  */
 #include <stdio.h>
