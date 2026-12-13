@@ -840,7 +840,7 @@ void print_vehicle(const Vehicle *v)
            v->available ? "available" : "rented");
 }
 
-/* Prints the table (optionally filtered). */
+/* Prints the table -optionally filtered-. */
 void list_vehicles(const Vehicle *fleet, int count, bool only_available)
 {
     int i;
@@ -1561,8 +1561,7 @@ void rental_management(Vehicle *fleet, int vc,
 /* Date helpers                                                   */
 /* -------------------------------------------------------------- */
 
-/* Builds a Date from parts and returns it by value.  This is the
- * "struct returned by value" return type required by the spec. */
+/* Builds a Date from parts and returns it by value.*/
 Date make_date(int day, int month, int year)
 {
     Date d;
@@ -1840,8 +1839,6 @@ int show_main_menu(const Vehicle *fleet, int count)
     return read_choice("Your choice: ", 0, 5);
 }
 
-/* The two sub-menus below belong to the other team members; defined
- * here only so menus.h is complete and the program links. */
 int show_customer_menu(void)
 {
     printf("\n--- CUSTOMER MANAGEMENT ---\n");

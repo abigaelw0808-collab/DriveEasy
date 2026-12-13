@@ -29,7 +29,7 @@ static int next_customer_id(const Customer *list, int count)
 }
 
 // Reads a new customer and appends it, growing the array if needed.//
-// Returns the (possibly moved) array, or NULL on memory failure//
+// Returns the possibly moved array, or NULL on memory failure//
 //(the old array is still valid in that case).//
 Customer *add_customer(Customer *list, int *count)
 {

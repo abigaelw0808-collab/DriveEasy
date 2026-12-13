@@ -335,8 +335,7 @@ void rental_management(Vehicle *fleet, int vc,
 /* Date helpers                                                   */
 /* -------------------------------------------------------------- */
 
-/* Builds a Date from parts and returns it by value.  This is the
- * "struct returned by value" return type required by the spec. */
+/* Builds a Date from parts and returns it by value.*/
 Date make_date(int day, int month, int year)
 {
     Date d;

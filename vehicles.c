@@ -192,7 +192,7 @@ void print_vehicle(const Vehicle *v)
            v->available ? "available" : "rented");
 }
 
-/* Prints the table (optionally filtered). */
+/* Prints the table -optionally filtered-. */
 void list_vehicles(const Vehicle *fleet, int count, bool only_available)
 {
     int i;

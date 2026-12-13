@@ -31,8 +31,6 @@ int show_main_menu(const Vehicle *fleet, int count)
     return read_choice("Your choice: ", 0, 5);
 }
 
-/* The two sub-menus below belong to the other team members; defined
- * here only so menus.h is complete and the program links. */
 int show_customer_menu(void)
 {
     printf("\n--- CUSTOMER MANAGEMENT ---\n");
