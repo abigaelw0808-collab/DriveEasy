@@ -145,7 +145,7 @@ void customer_management(Customer **list, int *count) {
                     print_customer_header();
                     print_customer(c);
                 }
-                break;
+                break;  
 
             case 0:
                 break;

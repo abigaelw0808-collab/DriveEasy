@@ -9,9 +9,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* -------------------------------------------------------------- */
-/* Pricing                                                        */
-/* -------------------------------------------------------------- */
+// calculating rental and late fee,but without specific switch for type of cars in here
 
 float calculate_rental_cost(const Vehicle *v, int days, bool insurance)
 {
@@ -30,9 +28,7 @@ float calculate_late_fee(const Vehicle *v, int booked, int actual)
     return (float)(actual - booked) * v->price_per_day * LATE_FEE_FACTOR;
 }
 
-/* -------------------------------------------------------------- */
-/* Payment                                                        */
-/* -------------------------------------------------------------- */
+// Pay cash or card and calculate change and checks whether we read everything properly
 
 int process_payment(Payment *p, float amount_due)
 {
@@ -86,9 +82,7 @@ int process_payment(Payment *p, float amount_due)
     return OK;
 }
 
-/* -------------------------------------------------------------- */
-/* List operations                                                */
-/* -------------------------------------------------------------- */
+// here we do some searching by id to display rentals and return rented car and make it available
 
 Rental *add_rental(Rental *head, Rental data)
 {
@@ -184,9 +178,7 @@ void free_rentals(Rental *head)
     }
 }
 
-/* -------------------------------------------------------------- */
-/* Business operations                                            */
-/* -------------------------------------------------------------- */
+//logic and display form of first renting,then returning a vehicle
 
 static int rent_vehicle(Vehicle *fleet, int vc,
                         Customer *cust, int cc,
@@ -294,7 +286,7 @@ static int return_vehicle(Vehicle *fleet, int vc, Rental *head)
     return OK;
 }
 
-/* Runs the rentals sub-menu until the user chooses 0. */
+//this is a menu to choose whether u want to rent,show active rent list,return car.it runs until we exit it with 0
 void rental_management(Vehicle *fleet, int vc,
                        Customer *cust, int cc,
                        Rental **head)
@@ -336,6 +328,7 @@ void rental_management(Vehicle *fleet, int vc,
 /* -------------------------------------------------------------- */
 
 /* Builds a Date from parts and returns it by value.*/
+//this is just a form by which we represent date
 Date make_date(int day, int month, int year)
 {
     Date d;
