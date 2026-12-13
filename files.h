@@ -3,21 +3,16 @@
 
 #include "rental_agency.h"
 
-/* Writes the three text files. Returns OK or ERR_FILE. */
-int save_all(const Vehicle *fleet, int vc,
-             const Customer *cust, int cc,
-             const Rental *head);
+// Writes the three text files. Returns OK or ERR_FILE. //
+int save_all(const Vehicle *fleet, int vc,const Customer *cust, int cc,const Rental *head);
 
-/* Loads the fleet. Returns a NEW array (capacity
- * vehicle_capacity_for(count), see rental_agency.h) or NULL if the
- * file is missing / memory ran out. *count is set to the number of
- * records read successfully. */
+//Reads vehicle records from a text file and loads them in memory//
 Vehicle *load_vehicles(const char *filename, int *count);
 
-/* Same for the customers. */
+//Reads customers information from textfile and stores it in a dynamically allocated array //
 Customer *load_customers(const char *filename, int *count);
 
-/* Rebuilds the linked list of rentals. Returns its head (may be NULL). */
+//Reads  rental records from a text file and reconstructs the linked list of rentals //
 Rental *load_rentals(const char *filename);
 
-#endif /* FILES_H */
+#endif // FILES_H /

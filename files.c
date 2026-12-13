@@ -6,28 +6,26 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* Same power-of-two rule as vehicles / customers. */
-static int capacity_for(int count)
-{
-    int cap = START_CAPACITY;
-    while (cap < count) cap *= 2;
-    return cap;
+//calculates the amount of memory capacity required to store a given mumber of records//
+static int capacity_for(int count) {
+    int capacity = START_CAPACITY;
+    while (capacity < count) capacity *= 2;
+    return capacity;
 }
+//--------------------------------------------------------------------------------------//
+//SAVING--------------------------------------------------------------------------------//
+//-------------------------------------------------------------------------------------//
 
-/* -------------------------------------------------------------- */
-/* Saving                                                         */
-/* -------------------------------------------------------------- */
+//saves all vehicles,customers and rental information into their respective text files//
 
-int save_all(const Vehicle *fleet, int vc,
-             const Customer *cust, int cc,
-             const Rental *head)
+int save_all(const Vehicle *fleet, int vc,const Customer *cust, int cc,const Rental *head)
 {
     FILE *fp;
     int i;
     const Rental *r;
     int rental_count = 0;
 
-    /* -------- vehicles -------- */
+    //-------- vehicles -------- //
     fp = fopen(VEHICLES_FILE, "w");
     if (fp == NULL) {
         fprintf(stderr, "Error: cannot write %s\n", VEHICLES_FILE);
@@ -42,7 +40,7 @@ int save_all(const Vehicle *fleet, int vc,
     }
     fclose(fp);
 
-    /* -------- customers -------- */
+    // -------- customers -------- //
     fp = fopen(CUSTOMERS_FILE, "w");
     if (fp == NULL) {
         fprintf(stderr, "Error: cannot write %s\n", CUSTOMERS_FILE);
@@ -54,7 +52,7 @@ int save_all(const Vehicle *fleet, int vc,
                 cust[i].id, cust[i].first_name, cust[i].last_name);
     fclose(fp);
 
-    /* -------- rentals -------- */
+    // -------- rentals -------- //
     for (r = head; r != NULL; r = r->next) rental_count++;
 
     fp = fopen(RENTALS_FILE, "w");
@@ -82,21 +80,22 @@ int save_all(const Vehicle *fleet, int vc,
     return OK;
 }
 
-/* -------------------------------------------------------------- */
-/* Loading                                                        */
-/* -------------------------------------------------------------- */
+//-------------------------------------------------------------- //
+//Loading                                                        //
+//-------------------------------------------------------------- //
 
+//loads vehicle information from a text file and stores it in a dynamically allocated array //
 Vehicle *load_vehicles(const char *filename, int *count)
 {
     FILE *fp;
-    int   n, i, cap;
-    Vehicle *arr;
+    int   n, i, capacity;
+    Vehicle *array;
 
     if (count == NULL) return NULL;
     *count = 0;
 
     fp = fopen(filename, "r");
-    if (fp == NULL) return NULL;                  /* missing file: not an error */
+    if (fp == NULL) return NULL;                  // missing file: not an error //
 
     if (fscanf(fp, "%d", &n) != 1 || n < 0) {
         fprintf(stderr, "Error: bad header in %s\n", filename);
@@ -104,36 +103,36 @@ Vehicle *load_vehicles(const char *filename, int *count)
         return NULL;
     }
 
-    cap = capacity_for(n);
-    arr = calloc((size_t)cap, sizeof(Vehicle));
-    if (arr == NULL) { fclose(fp); return NULL; }
+    capacity = capacity_for(n);
+    array = calloc((size_t)capacity, sizeof(Vehicle));
+    if (array == NULL) { fclose(fp); return NULL; }
 
     for (i = 0; i < n; i++) {
-        char cat;
-        int  avail;
-        int  rc = fscanf(fp, "%d %29s %29s %9s %c %d %f %d",
-                         &arr[i].id, arr[i].brand, arr[i].model,
-                         arr[i].plate, &cat, &arr[i].year,
-                         &arr[i].price_per_day, &avail);
-        if (rc != 8) {
+        char category;
+        int  available;
+        int  return_count = fscanf(fp, "%d %29s %29s %9s %c %d %f %d",
+                         &array[i].id, array[i].brand, array[i].model,
+                         array[i].plate, &category, &array[i].year,
+                         &array[i].price_per_day, &available);
+        if (return_count != 8) {
             fprintf(stderr,
                     "Error: bad vehicle record on line %d of %s\n",
                     i + 2, filename);
             break;
         }
-        arr[i].category  = cat;
-        arr[i].available = (avail != 0);
+        array[i].category  = category;
+        array[i].available = (available != 0);
     }
     fclose(fp);
     *count = i;
-    return arr;
+    return array;
 }
-
+    //loads customer information from a text file and stores it in a dynamically allocated array //
 Customer *load_customers(const char *filename, int *count)
 {
     FILE *fp;
-    int   n, i, cap;
-    Customer *arr;
+    int   n, i, capacity;
+    Customer *array;
 
     if (count == NULL) return NULL;
     *count = 0;
@@ -147,13 +146,13 @@ Customer *load_customers(const char *filename, int *count)
         return NULL;
     }
 
-    cap = capacity_for(n);
-    arr = calloc((size_t)cap, sizeof(Customer));
-    if (arr == NULL) { fclose(fp); return NULL; }
+    capacity = capacity_for(n);
+    array = calloc((size_t)capacity, sizeof(Customer));
+    if (array == NULL) { fclose(fp); return NULL; }
 
     for (i = 0; i < n; i++) {
         if (fscanf(fp, "%d %29s %29s",
-                   &arr[i].id, arr[i].first_name, arr[i].last_name) != 3) {
+                   &array[i].id, array[i].first_name, array[i].last_name) != 3) {
             fprintf(stderr,
                     "Error: bad customer record on line %d of %s\n",
                     i + 2, filename);
@@ -162,11 +161,11 @@ Customer *load_customers(const char *filename, int *count)
     }
     fclose(fp);
     *count = i;
-    return arr;
+    return array;
 }
 
-Rental *load_rentals(const char *filename)
-{
+//Reads rental records from a text file and stores them in a linked list //
+Rental *load_rentals(const char *filename) {
     FILE *fp;
     int   n, i;
     Rental *head = NULL;
@@ -183,20 +182,20 @@ Rental *load_rentals(const char *filename)
 
     for (i = 0; i < n; i++) {
         char      method;
-        int       ins, act;
+        int       insurance, active;
         Rental   *node;
-        int       rc = fscanf(fp, "%d %d %d %d %d %d %d %d %f %d %c",
+        int       return_count = fscanf(fp, "%d %d %d %d %d %d %d %d %f %d %c",
                               &tmp.id, &tmp.vehicle_id, &tmp.customer_id,
                               &tmp.start.day, &tmp.start.month, &tmp.start.year,
-                              &tmp.days, &ins, &tmp.total_cost, &act, &method);
-        if (rc != 11) {
+                              &tmp.days, &insurance, &tmp.total_cost, &active, &method);
+        if (return_count != 11) {
             fprintf(stderr,
                     "Error: bad rental record on line %d of %s\n",
                     i + 2, filename);
             break;
         }
-        tmp.insurance = (ins != 0);
-        tmp.active    = (act != 0);
+        tmp.insurance = (insurance != 0);
+        tmp.active    = (active != 0);
         tmp.payment.method = method;
 
         if (method == 'C') {
@@ -213,8 +212,8 @@ Rental *load_rentals(const char *filename)
             float cash;
             if (fscanf(fp, " %f", &cash) != 1) {
                 fprintf(stderr,
-                        "Error: bad cash amount on line %d of %s\n",
-                        i + 2, filename);
+                    "Error: bad cash amount on line %d of %s\n",
+                    2 + i, filename);
                 break;
             }
             tmp.payment.details.cash_given = cash;

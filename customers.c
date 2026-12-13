@@ -3,24 +3,23 @@
 #include "input.h"
 #include "errors.h"
 
-#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-/* Same power-of-two invariant as the fleet (see rental_agency.h). */
+//calculates the storage space needed for the customers.it doubles the capacity if neccessary//
 static int customer_capacity_for(int count)
 {
-    int cap = START_CAPACITY;
-    while (cap < count) cap *= 2;
-    return cap;
+    int capacity = START_CAPACITY;
+    while (capacity < count) capacity *= 2;
+    return capacity;
 }
 
-/* count is exactly at a power-of-two boundary >= START_CAPACITY */
+// count is exactly at a power-of-two boundary >= START_CAPACITY //
 static bool customer_capacity_is_full(int count)
 {
     return count >= START_CAPACITY && (count & (count - 1)) == 0;
 }
-
+//determine the next customers ID//
 static int next_customer_id(const Customer *list, int count)
 {
     int i, max = 0;
@@ -29,14 +28,14 @@ static int next_customer_id(const Customer *list, int count)
     return max + 1;
 }
 
-/* Reads a new customer and appends it, growing the array if needed.
- * Returns the (possibly moved) array, or NULL on memory failure
- * (the old array is still valid in that case). */
+// Reads a new customer and appends it, growing the array if needed.//
+// Returns the (possibly moved) array, or NULL on memory failure//
+//(the old array is still valid in that case).//
 Customer *add_customer(Customer *list, int *count)
 {
     Customer  c = {0};
     Customer *tmp;
-    int       new_cap;
+    int       new_capacity;
 
     if (count == NULL) return list;
 
@@ -49,19 +48,19 @@ Customer *add_customer(Customer *list, int *count)
     }
 
     if (!read_word("First name: ", c.first_name, MAX_WORD)) {
-        printf("Invalid first name. Customer not added.\n");
+        printf("Invalid first name.Unable to add the customer.\n");
         return list;
     }
     if (!read_word("Last name: ", c.last_name, MAX_WORD)) {
-        printf("Invalid last name. Customer not added.\n");
+        printf("Invalid last name. Unable to add the customer.\n");
         return list;
     }
 
     c.id = next_customer_id(list, *count);
 
     if (customer_capacity_is_full(*count)) {
-        new_cap = customer_capacity_for(*count + 1);
-        tmp = realloc(list, (size_t)new_cap * sizeof(Customer));
+        new_capacity = customer_capacity_for(*count + 1);
+        tmp = realloc(list, (size_t)new_capacity * sizeof(Customer));
         if (tmp == NULL) {
             printf("Error: out of memory. Customer not added.\n");
             return NULL;
@@ -72,8 +71,7 @@ Customer *add_customer(Customer *list, int *count)
     list[*count] = c;
     (*count)++;
 
-    printf("Customer #%d (%s %s) registered.\n",
-           c.id, c.first_name, c.last_name);
+    printf("Customer #%d (%s %s) registered.\n",c.id, c.first_name, c.last_name);
     return list;
 }
 
@@ -88,14 +86,13 @@ Customer *find_customer_by_id(Customer *list, int count, int id)
 
 void print_customer_header(void)
 {
-    printf("%-4s %-20s %-20s\n", "ID", "First name", "Last name");
-    printf("---------------------------------------------\n");
+    printf("%-8s %-25s %-25%\n", "ID", "First name", "Last name");
 }
 
 void print_customer(const Customer *c)
 {
     if (c == NULL) return;
-    printf("%-4d %-20s %-20s\n", c->id, c->first_name, c->last_name);
+    printf("%-8d %-25s %-25s\n", c->id, c->first_name, c->last_name);
 }
 
 void list_customers(const Customer *list, int count)
@@ -109,9 +106,8 @@ void list_customers(const Customer *list, int count)
     for (i = 0; i < count; i++) print_customer(&list[i]);
 }
 
-/* Runs the customer sub-menu until the user chooses 0. */
-void customer_management(Customer **list, int *count)
-{
+//Runs the customer sub-menu until the user chooses 0. //
+void customer_management(Customer **list, int *count) {
     int choice;
     int id;
     Customer *tmp;
